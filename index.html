@@ -1,1 +1,125 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JT Windows Toolbox</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 32px;
+      max-width: 560px;
+      width: 100%;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: #58a6ff;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    p.subtitle {
+      color: #8b949e;
+      font-size: 0.95rem;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .cmd-box {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.85rem;
+      color: #7ee787;
+      word-break: break-all;
+    }
+    button {
+      background: #238636;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    button:hover { background: #2ea043; }
+    .tools {
+      border-top: 1px solid #30363d;
+      padding-top: 18px;
+    }
+    .tools h2 {
+      font-size: 0.95rem;
+      color: #e6edf3;
+      margin-bottom: 10px;
+    }
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+    }
+    li span {
+      color: #58a6ff;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>JT Windows Toolbox</h1>
+    <p class="subtitle">Run PowerShell as Administrator and paste the command below:</p>
+
+    <div class="cmd-box">
+      <code id="cmd">irm "https://waput90.github.io/win/" | iex</code>
+      <button id="copyBtn" onclick="copyCmd()">Copy</button>
+    </div>
+
+    <div class="tools">
+      <h2>Included Tools</h2>
+      <ul>
+        <li><span>[1]</span> Driver Backup &amp; Restore</li>
+        <li><span>[2]</span> Windows Activator 10/11 KMS</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function copyCmd() {
+      const text = document.getElementById("cmd").innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = "Copy", 2000);
+      });
+    }
+  </script>
+</body>
+</html>
